@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>While</title>
+    <style>
+        html, body{
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100%;
+            background-color: limegreen;
+            color: white;
+        }
+        header{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+        main{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            height: 80%;
+        }
+        #resultado{
+            display: flex;
+            gap: 15px;
+            height: 100%;
+            width: 100%;
+            background-color: limegreen;
+            border-radius: 10px;
+            justify-content: center; 
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .container{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            width: 18%;
+            height: 50%;
+            background-color: rgb(54, 196, 54);
+            border-radius: 15px;
+            font-size: 19px;
+            border: 2px rgb(255, 255, 255) solid;
+            padding-bottom: 20px;
+        }
+        button {
+            border: 2px rgb(255, 255, 255) solid;
+            border-radius: 7px;
+            width: 10%;
+            height: 35px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Uso do While Tabuada</h1>
+        <button onclick="usoTabuada()">Gerar com While</button><br>
+        <button onclick="ocultar()">Ocultar</button><br>
+    </header>
+    <main>
+        <div id="resultado"></div>
+    </main>
+    <script>
+        let texto = "";
+        let execucao = false;
+        function usoTabuada() {
+            if (execucao){
+                alert("Ja foi executado jegue");
+                return;
+            }
+            execucao = true;
+            let display = document.getElementById("resultado");
+
+            let i = 1;
+            while (i <= 10) {
+                texto += `<div class='container'><h3>Tabuada do ${i}</h3>`;
+                let t = 1;
+                while (t <= 10) {
+                    let resultado = i * t;
+                    texto += `${i} * ${t} = ${resultado}<br>`
+                    t++
+                }
+
+                texto += "</div>"
+                i++;
+            }
+
+            display.innerHTML = texto;
+            
+        }
+        function ocultar(){
+            execucao = false;
+            texto = "";
+            resultado.innerHTML = `${texto}`
+        }
+    </script>
+</body>
+</html>
